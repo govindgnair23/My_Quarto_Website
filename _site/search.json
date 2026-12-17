@@ -1278,7 +1278,7 @@
     "href": "projects/index.html",
     "title": "Projects",
     "section": "",
-    "text": "StatQuest\nA growing collection of interactive applets for exploring interesting ideas in probability and statistics, beginning with Benford’s law.\nExplore the Applets →\n\n\nRegbrief\nAn AI-powered regulatory intelligence newsletter that monitors consent orders from financial regulators, analyzes enforcement actions, and delivers actionable insights to help institutions avoid compliance pitfalls.\nLearn More & Subscribe →\n\n\nSARs to Trxns\nAn agentic workflow to extract transaction-level details from SAR narratives, unlocking enhanced ML training data, robust regression testing, and foundational knowledge graphs for AML operations.\nLearn More →\n\n\nRedflag MCP\nAn MCP server that puts a curated, sourced corpus of AML red flags from global regulators at your fingertips inside Claude and ChatGPT — ranked search, exact metadata filters, and citations on every result.\nLearn More →"
+    "text": "amlAGNTCY\nAgent-mediated AML information sharing under Section 314(b): AI agents representing financial institutions exchange case-scoped, policy-controlled evidence through bilateral and multilateral discovery workflows. Accompanied by a paper forthcoming in the Journal of Financial Compliance.\nLearn More →\n\n\nStatQuest\nA growing collection of interactive applets for exploring interesting ideas in probability and statistics, beginning with Benford’s law.\nExplore the Applets →\n\n\nRegbrief\nAn AI-powered regulatory intelligence newsletter that monitors consent orders from financial regulators, analyzes enforcement actions, and delivers actionable insights to help institutions avoid compliance pitfalls.\nLearn More & Subscribe →\n\n\nSARs to Trxns\nAn agentic workflow to extract transaction-level details from SAR narratives, unlocking enhanced ML training data, robust regression testing, and foundational knowledge graphs for AML operations.\nLearn More →\n\n\nRedflag MCP\nAn MCP server that puts a curated, sourced corpus of AML red flags from global regulators at your fingertips inside Claude and ChatGPT — ranked search, exact metadata filters, and citations on every result.\nLearn More →"
   },
   {
     "objectID": "projects/sars-to-trxns/index.html",
@@ -2840,5 +2840,54 @@
     "title": "StatQuest",
     "section": "Applets",
     "text": "Applets\n\nBenford Distribution\nExplore Benford’s law and see why the leading digits in many real-world datasets follow a surprising, non-uniform distribution.\nExplore the Benford Distribution applet →"
+  },
+  {
+    "objectID": "projects/aml-agntcy/index.html",
+    "href": "projects/aml-agntcy/index.html",
+    "title": "amlAGNTCY",
+    "section": "",
+    "text": "Money laundering schemes routinely span many institutions, leaving each one holding only a fragment of the overall picture. Section 314(b) of the USA PATRIOT Act lets registered financial institutions share information to identify and report possible money laundering or terrorist financing. In practice, though, sharing is slow and manual: investigators have to work out which institution to contact, draft and track requests, and wait for responses.\namlAGNTCY explores what 314(b) information sharing could look like if each institution were represented by an AI agent. Agents exchange case-scoped requests and bounded, policy-controlled responses over agent-to-agent (A2A) protocols, while each institution keeps its data local. The project adapts the AGNTCY “Internet of Agents” reference implementation (coffeeAgntcy) to AML workflows and sample institutions."
+  },
+  {
+    "objectID": "projects/aml-agntcy/index.html#about-amlagntcy",
+    "href": "projects/aml-agntcy/index.html#about-amlagntcy",
+    "title": "amlAGNTCY",
+    "section": "",
+    "text": "Money laundering schemes routinely span many institutions, leaving each one holding only a fragment of the overall picture. Section 314(b) of the USA PATRIOT Act lets registered financial institutions share information to identify and report possible money laundering or terrorist financing. In practice, though, sharing is slow and manual: investigators have to work out which institution to contact, draft and track requests, and wait for responses.\namlAGNTCY explores what 314(b) information sharing could look like if each institution were represented by an AI agent. Agents exchange case-scoped requests and bounded, policy-controlled responses over agent-to-agent (A2A) protocols, while each institution keeps its data local. The project adapts the AGNTCY “Internet of Agents” reference implementation (coffeeAgntcy) to AML workflows and sample institutions."
+  },
+  {
+    "objectID": "projects/aml-agntcy/index.html#two-collaboration-topologies",
+    "href": "projects/aml-agntcy/index.html#two-collaboration-topologies",
+    "title": "amlAGNTCY",
+    "section": "Two Collaboration Topologies",
+    "text": "Two Collaboration Topologies\n\nCorto: bilateral sharing\nA two-institution flow between FI_A and FI_B:\n\nRequestor agent (FI_A) reads its active investigations, looks up the right counterparty in a directory, applies outbound policy checks, and sends a structured 314(b) request.\nResponder agent (FI_B) applies inbound policy checks, evaluates the request against its own known high-risk entities and curated investigative context, classifies risk, and returns a bounded response.\nLayered disclosure enforcement can review every outbound response with a deterministic policy layer, a single-turn semantic layer, and a cumulative semantic layer. The cumulative layer guards against gradual over-disclosure across a conversation. Every decision is written to an audit log.\n\n\n\nLungo: multilateral discovery and group collaboration\nA multi-institution flow across FI_A through FI_F:\n\nDiscovery: the originating institution broadcasts a case-scoped discovery request to its peers over NATS. Each peer independently checks its own records and accepts or declines.\nGroup collaboration: a new, scoped group session is created containing only the originator and the institutions that accepted. They then exchange bounded, policy-controlled case context in that session.\n\nBoth samples include an analyst-facing UI that shows each step of the run, the agent logs, and the information retrieved."
+  },
+  {
+    "objectID": "projects/aml-agntcy/index.html#built-with",
+    "href": "projects/aml-agntcy/index.html#built-with",
+    "title": "amlAGNTCY",
+    "section": "Built With",
+    "text": "Built With\n\nA2A for agent-to-agent messaging\nAGNTCY App SDK, with SLIM and NATS transports\nLangGraph for agent orchestration\nFastAPI services and a React front end\nAGNTCY Observe SDK for observability"
+  },
+  {
+    "objectID": "projects/aml-agntcy/index.html#publication",
+    "href": "projects/aml-agntcy/index.html#publication",
+    "title": "amlAGNTCY",
+    "section": "Publication",
+    "text": "Publication\nThe design and policy case behind this work is set out in the paper “Agent-mediated information sharing for AML compliance under Section 314(b)” by Govind Nair and Andrew McAdams.\n\nRead the preprint on SSRN →\nForthcoming in the Journal of Financial Compliance (Henry Stewart Publications), Volume 10. See the journal’s forthcoming content."
+  },
+  {
+    "objectID": "projects/aml-agntcy/index.html#github-repository",
+    "href": "projects/aml-agntcy/index.html#github-repository",
+    "title": "amlAGNTCY",
+    "section": "GitHub Repository",
+    "text": "GitHub Repository\nThe code, setup instructions, and tests for both samples are here:\nView on GitHub →"
+  },
+  {
+    "objectID": "projects/aml-agntcy/index.html#upcoming-work-simulating-collaborative-investigations",
+    "href": "projects/aml-agntcy/index.html#upcoming-work-simulating-collaborative-investigations",
+    "title": "amlAGNTCY",
+    "section": "Upcoming Work: Simulating Collaborative Investigations",
+    "text": "Upcoming Work: Simulating Collaborative Investigations\nAgent-mediated sharing raises a policy question: to detect more laundering, is it better to enroll more institutions, or to give investigators better ways to find the institutions that already hold relevant evidence?\nA companion research project, “Disentangling participation from protocol design in collaborative anti-money laundering investigations: a simulation study”, uses a paired simulation to answer it. The study runs 48,000 synthetic illicit and benign case graphs across 8,942 institutions. It compares three protocols at participation levels from 2% to 100%:\n\nBilateral requests: investigators contact only the counterparties visible in their own records.\nLimited local expansion: investigators follow those counterparties one step further.\nDiscovery then detail: a membership-wide discovery step, followed by targeted detail requests. This mirrors the Lungo topology above.\n\nPreliminary findings:\n\nProtocol design matters as much as participation. For an investigator already in the scheme, adopting discovery then detail at a 13% participation level achieved nearly the same recall gain as enrolling every other institution under bilateral requests.\nMore false positives do not mean worse information. False positives rose with sharing, most steeply under discovery then detail. Even so, case scores ranked illicit cases above benign ones more reliably as participation grew.\nBroader collaboration needs automation. Both levers multiply investigative workload. Wider collaboration is only feasible with substantial productivity gains, which is where agent-mediated sharing comes in.\n\nThe manuscript is in preparation. Results are conditional on the model’s stated assumptions and are not estimates of any existing scheme’s real-world performance."
   }
 ]

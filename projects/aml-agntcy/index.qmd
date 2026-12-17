@@ -1,0 +1,68 @@
+---
+title: "amlAGNTCY"
+subtitle: "Agent-mediated information sharing for AML under Section 314(b)"
+---
+
+## About amlAGNTCY
+
+Money laundering schemes routinely span many institutions, leaving each one holding only a fragment of the overall picture. Section 314(b) of the USA PATRIOT Act lets registered financial institutions share information to identify and report possible money laundering or terrorist financing. In practice, though, sharing is slow and manual: investigators have to work out which institution to contact, draft and track requests, and wait for responses.
+
+amlAGNTCY explores what 314(b) information sharing could look like if each institution were represented by an AI agent. Agents exchange case-scoped requests and bounded, policy-controlled responses over agent-to-agent (A2A) protocols, while each institution keeps its data local. The project adapts the [AGNTCY](https://github.com/agntcy) "Internet of Agents" reference implementation ([coffeeAgntcy](https://github.com/agntcy/coffeeAgntcy)) to AML workflows and sample institutions.
+
+## Two Collaboration Topologies
+
+### Corto: bilateral sharing
+
+A two-institution flow between `FI_A` and `FI_B`:
+
+-   **Requestor agent (FI_A)** reads its active investigations, looks up the right counterparty in a directory, applies outbound policy checks, and sends a structured 314(b) request.
+-   **Responder agent (FI_B)** applies inbound policy checks, evaluates the request against its own known high-risk entities and curated investigative context, classifies risk, and returns a bounded response.
+-   **Layered disclosure enforcement** can review every outbound response with a deterministic policy layer, a single-turn semantic layer, and a cumulative semantic layer. The cumulative layer guards against gradual over-disclosure across a conversation. Every decision is written to an audit log.
+
+### Lungo: multilateral discovery and group collaboration
+
+A multi-institution flow across `FI_A` through `FI_F`:
+
+-   **Discovery**: the originating institution broadcasts a case-scoped discovery request to its peers over NATS. Each peer independently checks its own records and accepts or declines.
+-   **Group collaboration**: a new, scoped group session is created containing only the originator and the institutions that accepted. They then exchange bounded, policy-controlled case context in that session.
+
+Both samples include an analyst-facing UI that shows each step of the run, the agent logs, and the information retrieved.
+
+## Built With
+
+-   [A2A](https://github.com/a2aproject/a2a-python) for agent-to-agent messaging
+-   [AGNTCY App SDK](https://github.com/agntcy/app-sdk), with SLIM and NATS transports
+-   [LangGraph](https://github.com/langchain-ai/langgraph) for agent orchestration
+-   FastAPI services and a React front end
+-   [AGNTCY Observe SDK](https://github.com/agntcy/observe) for observability
+
+## Publication
+
+The design and policy case behind this work is set out in the paper **"Agent-mediated information sharing for AML compliance under Section 314(b)"** by Govind Nair and Andrew McAdams.
+
+-   [**Read the preprint on SSRN →**](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6791518)
+-   **Forthcoming** in the *Journal of Financial Compliance* (Henry Stewart Publications), Volume 10. See the journal's [forthcoming content](https://henrystewartpublications.com/journal/journal-of-financial-compliance/forthcoming-content/).
+
+## GitHub Repository
+
+The code, setup instructions, and tests for both samples are here:
+
+[**View on GitHub →**](https://github.com/govindgnair23/amlAGNTCY)
+
+## Upcoming Work: Simulating Collaborative Investigations
+
+Agent-mediated sharing raises a policy question: to detect more laundering, is it better to enroll more institutions, or to give investigators better ways to find the institutions that already hold relevant evidence?
+
+A companion research project, *"Disentangling participation from protocol design in collaborative anti-money laundering investigations: a simulation study"*, uses a paired simulation to answer it. The study runs 48,000 synthetic illicit and benign case graphs across 8,942 institutions. It compares three protocols at participation levels from 2% to 100%:
+
+-   **Bilateral requests**: investigators contact only the counterparties visible in their own records.
+-   **Limited local expansion**: investigators follow those counterparties one step further.
+-   **Discovery then detail**: a membership-wide discovery step, followed by targeted detail requests. This mirrors the Lungo topology above.
+
+Preliminary findings:
+
+-   **Protocol design matters as much as participation.** For an investigator already in the scheme, adopting discovery then detail at a 13% participation level achieved nearly the same recall gain as enrolling every other institution under bilateral requests.
+-   **More false positives do not mean worse information.** False positives rose with sharing, most steeply under discovery then detail. Even so, case scores ranked illicit cases above benign ones more reliably as participation grew.
+-   **Broader collaboration needs automation.** Both levers multiply investigative workload. Wider collaboration is only feasible with substantial productivity gains, which is where agent-mediated sharing comes in.
+
+The manuscript is in preparation. Results are conditional on the model's stated assumptions and are not estimates of any existing scheme's real-world performance.

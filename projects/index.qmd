@@ -3,6 +3,14 @@ title: "Projects"
 ---
 
 ::: project-card
+### [amlAGNTCY](/projects/aml-agntcy/)
+
+Agent-mediated AML information sharing under Section 314(b): AI agents representing financial institutions exchange case-scoped, policy-controlled evidence through bilateral and multilateral discovery workflows. Accompanied by a paper forthcoming in the *Journal of Financial Compliance*.
+
+[Learn More →](/projects/aml-agntcy/)
+:::
+
+::: project-card
 ### [StatQuest](/projects/statquest/)
 
 A growing collection of interactive applets for exploring interesting ideas in probability and statistics, beginning with Benford's law.
